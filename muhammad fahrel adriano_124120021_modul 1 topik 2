@@ -1,0 +1,23 @@
+# Program untuk menghitung luas dari sebuah lingkaran
+
+# Inisialisasi nilai jari-jari
+jari_jari = 9
+
+# Nilai konstanta phi (π)
+phi = 3.14
+
+# Proses perhitungan luas lingkaran: π × r²
+hasil_luas = phi * (jari_jari ** 2)
+
+# Tampilkan hasil ke layar
+print("Hasil perhitungan luas lingkaran =", hasil_luas)
+# Program untuk menampilkan informasi pribadi seseorang
+
+# Inisialisasi variabel data diri
+nama_lengkap = "Muhammad Fahrel Adriano"
+usia = 19
+tinggi = 1.80
+mahasiswa_aktif = True
+
+# Cetak semua informasi dalam satu kalimat
+print("Perkenalkan, saya", nama_lengkap, "berusia", usia, "tahun, memiliki tinggi", tinggi, "meter, dan status mahasiswa aktif =", mahasiswa_aktif, ".")
