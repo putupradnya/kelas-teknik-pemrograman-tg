@@ -1,0 +1,126 @@
+# ==========================================================
+# DATA SURVEI
+# ==========================================================
+
+data_survei = {
+    "Survey_Alpha": {
+        "seismik": [
+            {"trace_id": 1, "offset": 120, "QC_flag": "OK"},
+            {"trace_id": 2, "offset": 300, "QC_flag": "BAD"}
+        ],
+        "gravitasi": [
+            {"point_id": "G1", "nilai": 9.81},
+            {"point_id": "G2", "nilai": 9.75}
+        ],
+        "magnetik": [
+            {"point_id": "M1", "nilai": 48.5},
+            {"point_id": "M2", "nilai": 49.0}
+        ]
+    },
+    "Survey_Beta": {
+        "seismik": [
+            {"trace_id": 3, "offset": 200, "QC_flag": "OK"},
+            {"trace_id": 4, "offset": 250, "QC_flag": "OK"}
+        ],
+        "gravitasi": [
+            {"point_id": "G3", "nilai": 9.70},
+            {"point_id": "G4", "nilai": 9.65}
+        ],
+        "magnetik": [
+            {"point_id": "M3", "nilai": 50.2},
+            {"point_id": "M4", "nilai": 49.8}
+        ]
+    }
+}
+
+
+# ==========================================================
+# 1. QC DATA SEISMIK
+# ==========================================================
+
+def qc_seismik(data, ambang_offset):
+    laporan = {}
+
+    for nama_survey, konten in data.items():
+        seismik = konten["seismik"]
+
+        # Inisialisasi
+        laporan[nama_survey] = {"OK": 0, "BAD": 0}
+
+        for trace in seismik:
+
+            # Tentukan OK/BAD berdasarkan offset
+            if trace["offset"] > ambang_offset:
+                trace["QC_flag"] = "BAD"
+            else:
+                trace["QC_flag"] = "OK"
+
+            laporan[nama_survey][trace["QC_flag"]] += 1
+
+    return laporan
+
+
+# ==========================================================
+# 2. STATISTIK GRAVITASI
+# ==========================================================
+
+def statistik_gravitasi(data):
+    hasil = {}
+    semua_nilai = []
+
+    for nama_survey, konten in data.items():
+        gravitasi = konten["gravitasi"]
+        nilai_grav = [g["nilai"] for g in gravitasi]
+
+        # Rata-rata tiap survey
+        rata = sum(nilai_grav) / len(nilai_grav)
+        hasil[nama_survey] = {"rata_rata": rata}
+
+        # Kumpulkan semua nilai gravitasi
+        semua_nilai.extend(nilai_grav)
+
+    # Statistik global
+    hasil["min_global"] = min(semua_nilai)
+    hasil["max_global"] = max(semua_nilai)
+
+    return hasil
+
+
+# ==========================================================
+# 3. ANALISIS MAGNETIK
+# ==========================================================
+
+def analisis_magnetik(data):
+    semua_mag = []
+
+    for nama_survey, konten in data.items():
+        magnetik = konten["magnetik"]
+        nilai_mag = [m["nilai"] for m in magnetik]
+        semua_mag.extend(nilai_mag)
+
+    # Nilai unik menggunakan set
+    nilai_unik = sorted(set(semua_mag))
+
+    return nilai_unik
+
+
+# ==========================================================
+# PROGRAM UTAMA
+# ==========================================================
+
+if __name__ == "__main__":
+
+    # ----- QC Seismik -----
+    qc = qc_seismik(data_survei, ambang_offset=180)
+    print("=== QC SEISMIK ===")
+    print(qc)
+
+    # ----- Statistik Gravitasi -----
+    grav = statistik_gravitasi(data_survei)
+    print("\n=== STATISTIK GRAVITASI ===")
+    print(grav)
+
+    # ----- Analisis Magnetik -----
+    mag = analisis_magnetik(data_survei)
+    print("\n=== ANALISIS MAGNETIK ===")
+    print(mag)
